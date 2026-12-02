@@ -1,0 +1,105 @@
+@startuml
+title Entertainment Corner - Activity Diagram
+
+skinparam shadowing false
+skinparam linetype ortho
+skinparam activity {
+    BackgroundColor #F7F7F7
+    BorderColor #555555
+    FontColor #222222
+    FontSize 12
+}
+skinparam ArrowColor #444444
+skinparam ArrowFontSize 11
+skinparam partition {
+    BorderColor #777777
+    FontColor #222222
+}
+
+|Customer|
+start
+:Make request for entertainment product;
+
+|Sales Staff|
+:Receive customer request;
+:Check customer database;
+
+|System|
+:Retrieve customer registration status;
+
+|Sales Staff|
+if (Customer registered?) then (Yes)
+else (No)
+    :Register customer;
+
+    |System|
+    :Save new customer details;
+
+    |Sales Staff|
+endif
+
+|Customer|
+:Review list of available entertainment products
+with sales staff;
+
+|Sales Staff|
+:Discuss customer's entertainment needs;
+:Identify entertainment product
+that closely matches customer needs;
+:Consult stock control staff
+to confirm product availability;
+
+|Stock Control Staff|
+:Check availability of selected product;
+
+|Sales Staff|
+:Inform customer of availability result;
+
+|Customer|
+:Review product availability and suitability;
+
+while (Satisfied with an available product?) is (No)
+
+    |Sales Staff|
+    :Suggest a different entertainment product;
+
+    |Customer|
+    :Consider suggested entertainment product;
+
+    |Sales Staff|
+    :Consult stock control staff
+    about suggested product availability;
+
+    |Stock Control Staff|
+    :Check availability of suggested product;
+
+    |Sales Staff|
+    :Inform customer of availability result;
+
+    |Customer|
+    :Review suggested product's availability
+    and suitability;
+
+endwhile (Yes)
+
+|Sales Staff|
+:Prepare invoice;
+:Give invoice to customer;
+
+|Customer|
+:Make payment;
+:Receive payment receipt;
+
+|Sales Staff|
+:Issue payment receipt to customer;
+
+|Stock Control Staff|
+:Return entertainment product
+to appropriate stock shelves;
+
+|System|
+:Update system with returned
+entertainment product;
+
+stop
+@enduml
